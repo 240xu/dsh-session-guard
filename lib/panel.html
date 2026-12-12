@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH Session Guard</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; padding: 24px; background: #0b1020; color: #e6edf3; font: 14px/1.5 system-ui, sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    .muted { color: #8b98a5; }
+    .cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+    .card { background: #151b2e; border: 1px solid #263049; border-radius: 10px; padding: 12px 14px; min-width: 150px; }
+    .card b { display: block; font-size: 18px; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border: 1px solid #263049; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #222c42; white-space: nowrap; }
+    th { color: #8b98a5; font-weight: 600; background: #151b2e; }
+    .ok { color: #6ee7a8; } .warn { color: #fbbf24; } .compact { color: #fb923c; } .rollover, .emergency, .high { color: #f87171; }
+    #warnings { margin-top: 14px; color: #fbbf24; }
+  </style>
+</head>
+<body>
+  <h1>DSH Session Guard</h1>
+  <div class="muted">Read-only observability. No session content is returned by this API.</div>
+  <div id="host" class="cards"></div>
+  <table>
+    <thead>
+      <tr><th>session</th><th>cwd</th><th>events</th><th>turns</th><th>log bytes</th><th>agent</th><th>live</th><th>level</th><th>reason</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div id="warnings"></div>
+  <script>
+    const fmt = (n) => typeof n === "number" ? n.toLocaleString() : "—";
+    const card = (label, value) => `<div class="card">${label}<b>${value}</b></div>`;
+    async function refresh() {
+      try {
+        const response = await fetch("/sessionguard/api/state", { credentials: "same-origin" });
+        const body = await response.json();
+        if (!body.ok) throw new Error(body.error?.message ?? "state unavailable");
+        const state = body.value;
+        const host = state.host ?? {};
+        document.getElementById("host").innerHTML = [
+          card("old_space", fmt(host.oldSpaceBytes)),
+          card("cgroup anon", fmt(host.cgroupAnonBytes)),
+          card("PSI some avg10", fmt(host.psiSomeAvg10)),
+          card("RSS", fmt(host.rssBytes)),
+          card("tick", state.lastTickAt ? new Date(state.lastTickAt).toLocaleTimeString() : "—")
+        ].join("");
+        document.getElementById("rows").innerHTML = (state.sessions ?? []).map((row) => `
+          <tr>
+            <td>${row.id}</td><td>${row.cwd ?? "—"}</td><td>${fmt(row.events)}</td><td>${fmt(row.turns)}</td>
+            <td>${fmt(row.sizeBytes)}</td><td>${row.agentStatus ?? "unknown"}</td><td>${row.live ? "yes" : "cold"}</td>
+            <td class="${row.level}">${row.level ?? "—"}</td><td class="muted">${row.reason ?? ""}</td>
+          </tr>`).join("");
+        document.getElementById("warnings").textContent = (state.warnings ?? []).join(" · ");
+      } catch (error) {
+        document.getElementById("warnings").textContent = String(error);
+      }
+    }
+    refresh();
+    setInterval(refresh, 30000);
+  </script>
+</body>
+</html>
