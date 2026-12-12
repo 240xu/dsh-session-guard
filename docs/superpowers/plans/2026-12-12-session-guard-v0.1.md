@@ -447,7 +447,7 @@ test("host emergency requires enabled, idle, boot grace, and cooldown", () => {
   assert.equal(evaluateHost({ host: base, config: enabled, now: 1_000_000, allIdle: false, lastEventAt: 999_000, bootAt: 0 }).level, "high");
   assert.equal(evaluateHost({ host: base, config: enabled, now: 1_000_000, allIdle: true, lastEventAt: 900_000, bootAt: 0 }).level, "high");
   assert.equal(evaluateHost({ host: base, config: enabled, now: 1_000_000, allIdle: true, lastEventAt: 600_000, bootAt: 0, state: { lastEmergencyAt: 999_000 } }).level, "high");
-  assert.equal(evaluateHost({ host: base, config: enabled, now: 1_000_000, allIdle: true, lastEventAt: 600_000, bootAt: 0, state: { lastEmergencyAt: 0 } }).level, "emergency");
+  assert.equal(evaluateHost({ host: base, config: enabled, now: 1_000_000, allIdle: true, lastEventAt: 600_000, bootAt: 0 }).level, "emergency");
 });
 ```
 
