@@ -12,6 +12,8 @@ test("package manifest is installable as a dsh bundle", async () => {
   assert.equal(pkg.engines.node, ">=24");
   assert.equal(pkg.dsh.bundle.patch, "./cordis.patch.yml");
   assert.equal(pkg.scripts.test, 'node --test "test/*.test.js"');
+  assert.equal(pkg.files.includes("README.zh.md"), true);
+  assert.equal(pkg.files.includes("README.i18n.yaml"), true);
 });
 
 test("plugin module exports the cordis surface without schemastery", async () => {

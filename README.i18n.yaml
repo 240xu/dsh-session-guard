@@ -1,0 +1,51 @@
+# Bilingual-pair consistency record for README.md: per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# Re-record with the dsh verify-translation-pairing tool after editing either side.
+/:
+  en: 96efd445054b38ba
+  zh: cc09015f4c948bde
+/240xu-dsh-session-guard:
+  en: 464f2d65ba31b823
+  zh: a870b8de29c178ab
+/240xu-dsh-session-guard/summary:
+  en: 3e24df3b80e8fa0d
+  zh: 784f22aecaa9271f
+/240xu-dsh-session-guard/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: 09388d293f9be9cb
+/240xu-dsh-session-guard/use-this-package:
+  en: f31d01731bf270c8
+  zh: 7ccaa7ed12943f17
+/240xu-dsh-session-guard/use-this-package/install-into-a-profile:
+  en: 3e1d8fedc8bb7bd5
+  zh: 9ec439677c675578
+/240xu-dsh-session-guard/use-this-package/what-you-get:
+  en: 1de1a4ca3c69960b
+  zh: 8d13343a81effa57
+/240xu-dsh-session-guard/understand-the-implementation:
+  en: 319a10d2fbefca73
+  zh: fef95ae254fd4698
+/240xu-dsh-session-guard/understand-the-implementation/sampling:
+  en: 210e37930255cabe
+  zh: e4f0e50092c748c1
+/240xu-dsh-session-guard/understand-the-implementation/host-measurements:
+  en: 34eea7f9ca44e0a5
+  zh: c31d77a3b4b83239
+/240xu-dsh-session-guard/understand-the-implementation/safety-boundary:
+  en: 1e7882240a435411
+  zh: c9951113a6957960
+/240xu-dsh-session-guard/understand-the-implementation/source-map:
+  en: 3b1753fe8d0e0e0a
+  zh: 8f2f197a3335e909
+/240xu-dsh-session-guard/further-exploration:
+  en: 3225afb59e08c68a
+  zh: b115baa9b44988f8
+/240xu-dsh-session-guard/model-experience:
+  en: 77fd3a2430f13fca
+  zh: 4f765dbffc3871de
+/240xu-dsh-session-guard/known-limitations-and-deferred-work:
+  en: 701afe33f5f3cd67
+  zh: f3e454119c4b5e9a
+/240xu-dsh-session-guard/known-limitations-and-deferred-work/dev-note:
+  en: e24b590fb11a36fb
+  zh: f9a21bd8a1d97cb1
