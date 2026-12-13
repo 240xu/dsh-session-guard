@@ -29,7 +29,7 @@ kind: "package-bundle"
 
 ### 安装到 profile
 
-在 `dsh-web` cgroup 之外运行以下命令，然后重启服务：
+本包尚未发布到 npm；以下命令是预期的 profile 安装路径。请在 `dsh-web` cgroup 之外运行，然后重启服务：
 
 ```text
 dsh plugin --profile web add @240xu/dsh-session-guard
@@ -139,6 +139,6 @@ v0.1 没有动作路径：不压缩、不滚动、不归档、不删除、不重
 <details>
 <summary>维护者工作上下文 — 点击展开</summary>
 
-v0.1 在 `feat/v0.1` 上实现，27/27 测试通过，并有 tarball smoke。独立 reviewer 因 subagent provider 余额耗尽不可用，因此分支接受了 self-review；应用了三个 Important 修复（tick 重叠、cold 事件数、面板 HTML 注入）。发布前先装到 scratch profile 并观察一个真实采样周期。
+v0.1 在 `feat/v0.1` 上实现，27/27 测试通过，并有 tarball smoke。独立 reviewer 因 subagent provider 余额耗尽不可用，因此分支接受了 self-review；应用了三个 Important 修复（tick 重叠、cold 事件数、面板 HTML 注入）。npm 安装路径尚未对已发布包执行；先用 tarball 在 scratch profile 验证并观察一个真实采样周期，再发布。
 
 </details>

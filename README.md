@@ -29,7 +29,7 @@ Install the bundle into the web profile that already runs your sessions. The plu
 
 ### Install into a profile
 
-Run these commands outside the `dsh-web` cgroup, then restart the service:
+The package is not published to npm yet; the commands below are the intended profile path. Run them outside the `dsh-web` cgroup, then restart the service:
 
 ```text
 dsh plugin --profile web add @240xu/dsh-session-guard
@@ -139,6 +139,6 @@ These limits describe what v0.1 does and why it cannot replace the core fix.
 <details>
 <summary>Working context for maintainers — click to expand</summary>
 
-v0.1 was implemented on `feat/v0.1` with 27/27 tests passing and a tarball smoke. A fresh reviewer was unavailable because the subagent provider balance was exhausted, so the branch received a self-review; three Important fixes were applied (overlapping ticks, cold event count, panel HTML injection). Install into a scratch profile and watch one real sampling cycle before publishing.
+v0.1 was implemented on `feat/v0.1` with 27/27 tests passing and a tarball smoke. A fresh reviewer was unavailable because the subagent provider balance was exhausted, so the branch received a self-review; three Important fixes were applied (overlapping ticks, cold event count, panel HTML injection). The npm install path is not yet executed against a published package; install the tarball into a scratch profile and watch one real sampling cycle before publishing.
 
 </details>
