@@ -43,6 +43,7 @@ test("cold stored session appears without being opened", async () => {
   await guard.tick();
   const row = guard.snapshot().sessions.find((s) => s.id === "cold");
   assert.equal(row.live, false);
+  assert.equal(row.events, null);
   assert.equal(row.sizeBytes, 137400976);
 });
 
@@ -66,4 +67,37 @@ test("snapshot never contains event payload text", async () => {
   metrics.noteEvent("live", { seq: 60000, type: "tool/result", data: { text: "SECRET" } });
   await guard.tick();
   assert.equal(JSON.stringify(guard.snapshot()).includes("SECRET"), false);
+});
+
+test("overlapping ticks do not overlap host collection", async () => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  let active = 0;
+  let max = 0;
+  const metrics = createSessionMetrics({ now: () => 5000 });
+  const guard = createGuard({
+    config,
+    metrics,
+    services: {
+      listLiveSessions: () => [],
+      listAgents: () => [],
+      listStoredSessions: async () => [],
+      statSession: async () => undefined
+    },
+    collectHost: async () => {
+      active += 1;
+      max = Math.max(max, active);
+      await gate;
+      active -= 1;
+      return { oldSpaceBytes: 1, cgroupAnonBytes: 1 };
+    },
+    now: () => 5000,
+    logger: { warn() {} }
+  });
+  const first = guard.tick();
+  await new Promise((resolve) => setImmediate(resolve));
+  const second = guard.tick();
+  release();
+  await Promise.all([first, second]);
+  assert.equal(max, 1);
 });

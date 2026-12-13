@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { isTrustedApiRequest, createSessionGuardHandler } from "../lib/routes.js";
 
 test("trust gate rejects public Host and cross-site requests", () => {
@@ -42,4 +43,12 @@ test("handler rejects cross-site, POST, and unknown routes", async () => {
     await handler({ method, url, headers }, res);
     assert.equal(res.status, status);
   }
+});
+
+test("panel does not interpolate dynamic session fields into innerHTML", async () => {
+  const html = await readFile(new URL("../lib/panel.html", import.meta.url), "utf8");
+  assert.equal(html.includes("${row.cwd}"), false);
+  assert.equal(html.includes("${row.id}"), false);
+  assert.equal(html.includes("${row.reason}"), false);
+  assert.match(html, /textContent/);
 });

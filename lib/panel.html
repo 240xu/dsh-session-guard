@@ -47,12 +47,30 @@
           card("RSS", fmt(host.rssBytes)),
           card("tick", state.lastTickAt ? new Date(state.lastTickAt).toLocaleTimeString() : "—")
         ].join("");
-        document.getElementById("rows").innerHTML = (state.sessions ?? []).map((row) => `
-          <tr>
-            <td>${row.id}</td><td>${row.cwd ?? "—"}</td><td>${fmt(row.events)}</td><td>${fmt(row.turns)}</td>
-            <td>${fmt(row.sizeBytes)}</td><td>${row.agentStatus ?? "unknown"}</td><td>${row.live ? "yes" : "cold"}</td>
-            <td class="${row.level}">${row.level ?? "—"}</td><td class="muted">${row.reason ?? ""}</td>
-          </tr>`).join("");
+        const rows = document.getElementById("rows");
+        rows.replaceChildren();
+        for (const row of state.sessions ?? []) {
+          const tr = document.createElement("tr");
+          const values = [
+            row.id,
+            row.cwd ?? "—",
+            row.live ? fmt(row.events) : "—",
+            row.live ? fmt(row.turns) : "—",
+            fmt(row.sizeBytes),
+            row.agentStatus ?? "unknown",
+            row.live ? "yes" : "cold",
+            row.level ?? "—",
+            row.reason ?? ""
+          ];
+          values.forEach((value, index) => {
+            const td = document.createElement("td");
+            td.textContent = String(value);
+            if (index === 7) td.className = row.level ?? "";
+            if (index === 8) td.className = "muted";
+            tr.append(td);
+          });
+          rows.append(tr);
+        }
         document.getElementById("warnings").textContent = (state.warnings ?? []).join(" · ");
       } catch (error) {
         document.getElementById("warnings").textContent = String(error);

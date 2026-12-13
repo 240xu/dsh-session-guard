@@ -36,3 +36,10 @@ test("agent status and size are primitive fields; remove drops the row", () => {
   assert.equal(m.get("s1"), undefined);
   assert.deepEqual(m.snapshot(), []);
 });
+
+test("cold session can mark events unknown instead of one", () => {
+  const m = createSessionMetrics({ now: () => 5000 });
+  m.upsert("cold", { events: null, live: false });
+  assert.equal(m.get("cold").events, null);
+  assert.equal(m.get("cold").seq, -1);
+});
